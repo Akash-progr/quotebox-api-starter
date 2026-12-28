@@ -1,0 +1,22 @@
+info:
+  name: 04 - Create Invalid Quote
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/quotes"
+  body:
+    type: json
+    data: |-
+      {
+        "text": "   "
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

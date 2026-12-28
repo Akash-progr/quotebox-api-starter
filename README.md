@@ -1,71 +1,111 @@
 # QuoteBox API
 
-Starter for **Mini Project: QuoteBox API | Build & Ship**. Build a small Express API that stores quotes in memory, test it with an API client, and open a pull request in your own repository.
+## Project Overview
 
-## Get started
+QuoteBox is a simple REST API built using Node.js, Express 5, and TypeScript. It allows users to create and retrieve quotes. Quote data is stored in memory, so all saved quotes are cleared when the server restarts.
 
-1. On GitHub, choose **Fork** and create the fork under your account. Keep the default repository name, `quotebox-api-starter`.
-2. On your fork, choose **Code → HTTPS** and copy its URL. Clone it, open its folder, and create a branch called `build-quotebox`:
+## Technologies Used
 
-   ```bash
-   git clone <URL-from-your-fork>
-   cd quotebox-api-starter
-   git switch -c build-quotebox
-   ```
+- Node.js 20+
+- Express 5
+- TypeScript
+- Bruno API Client
+- dotenv environment configuration
 
-3. Use Node.js 20.6 or later. In the project folder, run `npm ci`. Create a file named `.env` at the same level as `package.json` with this line:
+## Project Setup
 
-   ```dotenv
-   PORT=3000
-   ```
+### 1. Clone the repository
 
-4. Run `npm run dev`. Then open `http://localhost:3000/health`. You should see `Cannot GET /health` at first: Express is running, but **you have not added the route yet**. Stop the server with **Ctrl+C** before restarting it after an edit.
+```bash
+git clone <your-fork-url>
+cd quotebox-api-starter
+```
 
-> The starter uses port 3000 until you implement `loadConfig`. Do not commit `.env`; `.env.example` is the shared example.
+### 2. Install dependencies
 
-## Project files
+```bash
+npm ci
+```
 
-| Path | Job |
-| --- | --- |
-| `src/index.ts` | Read config and start listening. |
-| `src/app.ts` | Build the Express app and add routes. |
-| `src/config.ts` | Check the port setting and convert it to a number. |
-| `src/types.ts` | Describe a saved quote in TypeScript. |
-| `requests/` | Save your API client collection here. |
-| `.env.example` | Show which setting a new copy needs. |
+### 3. Configure environment variables
 
-## Routes
+Create a `.env` file in the project root using `.env.example` as a reference.
 
-| Request | What to build |
-| --- | --- |
-| `GET /health` | `200` and `{"status":"ok"}`. |
-| `GET /quotes` | `200` and an array of saved quotes. Starts empty. |
-| `POST /quotes` | Accept JSON with a non-blank `text` string. Trim it, save it, and reply `201` with the saved `{ id, text }`. |
-| `POST /quotes` with invalid input | `400` and `{"error":"text must be a non-empty string"}`. Save nothing. |
-| Unknown route | `404` and `{"error":"Route not found"}`. |
+```env
+PORT=3000
+```
 
-Quotes disappear when the server restarts. There is no database.
+Do not commit the `.env` file to GitHub.
 
-## Scripts
+### 4. Start the development server
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Read `.env` and run the TypeScript entry file. |
-| `npm run typecheck` | Check types without generating files. |
-| `npm run build` | Compile TypeScript into `dist/`. |
+```bash
+npm run dev
+```
 
-## Before opening your pull request
+The API runs at `http://localhost:3000`.
 
-- [ ] Replace starter TODOs and check the port comes from `.env`.
-- [ ] Save a collection in `requests/` covering successful and failed requests.
-- [ ] Run `npm run typecheck`.
-- [ ] Update this README to describe the finished API, how to run it, and how to open and use your collection.
-- [ ] Fill in the AI review note below using your own results.
+### 5. Type-check the project
 
-Push `build-quotebox` to your fork. Open a pull request with **your fork** as the base repository, **`main`** as the base branch, and **`build-quotebox`** as the compare branch. Leave it open and submit its URL. Do not send the pull request to the original Kalvium repository.
+```bash
+npm run typecheck
+```
 
-## AI review note
+## API Routes
 
-- **What I asked AI to draft:** TODO
-- **How I checked it:** TODO
-- **What I changed, or kept and why:** TODO
+| Method | Endpoint | Description | Expected Status |
+|---|---|---|---|
+| GET | `/health` | Checks server health | 200 |
+| GET | `/quotes` | Retrieves all saved quotes | 200 |
+| POST | `/quotes` | Creates a new quote | 201 |
+| GET | `/does-not-exist` | Tests unknown route handling | 404 |
+
+### Create a quote
+
+**POST** `/quotes`
+
+Request body:
+
+```json
+{
+  "text": "Keep going"
+}
+```
+
+A valid request returns HTTP 201 with the saved quote, including its numeric ID.
+
+Invalid or empty quote text returns HTTP 400:
+
+```json
+{
+  "error": "text must be a non-empty string"
+}
+```
+
+## API Testing with Bruno
+
+The API request collection is available in the `requests/` folder.
+
+To test the API:
+
+1. Open Bruno.
+2. Import or open the QuoteBox API collection from the repository's `requests/` folder.
+3. Set the environment variable `baseUrl` to `http://localhost:3000`.
+4. Start the QuoteBox server.
+5. Run the saved requests to verify successful and unsuccessful scenarios.
+
+## Testing Results
+
+The following scenarios were tested:
+
+- Health check returned HTTP 200.
+- Retrieving quotes returned HTTP 200.
+- Creating a valid quote returned HTTP 201.
+- Submitting blank text returned HTTP 400.
+- Submitting a numeric text value returned HTTP 400.
+- Retrieving quotes after rejected requests confirmed that invalid quotes were not saved.
+- An unknown route returned HTTP 404.
+
+## AI Usage and Review
+
+AI was used to help draft the initial implementation and explain the API structure. The configuration, route handlers, validation logic, and server startup were reviewed and tested locally. The implementation was retained and adjusted to satisfy the required API contract. Bruno was used to verify successful requests, invalid requests, response status codes, and that rejected requests did not modify the saved quote list.
